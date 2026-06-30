@@ -1,0 +1,260 @@
+/*
+ * 个人名片样式表（第02章：JavaScript 入门版）
+ *
+ * 与第01章的区别：
+ * 1. 暗色模式从 @media (prefers-color-scheme: dark) 改为 .dark-theme 类控制
+ *    这样 JS 可以手动切换主题，而不是跟随系统设置
+ * 2. 新增主题切换按钮的样式
+ * 3. 新增实时时钟的样式
+ */
+
+/* ===== 重置默认样式 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== 页面整体布局 ===== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* 亮色模式默认值 */
+  background-color: #f0f2f5;
+  color: #333;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+
+  /* 过渡动画：切换主题时背景色会平滑变化，不会瞬间切换 */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== 名片卡片 ===== */
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 100%;
+  overflow: hidden;
+
+  /* 过渡动画：切换主题时卡片背景色会平滑变化 */
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===== 头部区域 ===== */
+.card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative; /* 相对定位，方便按钮绝对定位 */
+}
+
+/* 头像 */
+.avatar {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 3px solid white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0 auto 16px;
+}
+
+/* 姓名 */
+.name {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+/* 职业 */
+.title {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ===== 主题切换按钮 ===== */
+/*
+ * 这个按钮放在 header 的右上角
+ * 用 position: absolute 实现绝对定位
+ */
+.theme-btn {
+  position: absolute;   /* 绝对定位 */
+  top: 16px;           /* 距离顶部 16px */
+  right: 16px;         /* 距离右侧 16px */
+  background: rgba(255, 255, 255, 0.2); /* 半透明白色背景 */
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;  /* 圆形按钮 */
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  cursor: pointer;     /* 鼠标变成手形 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* 过渡动画：鼠标悬停时会平滑变化 */
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* 鼠标悬停效果 */
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.4); /* 悬停时背景变亮 */
+  transform: scale(1.1);                /* 略微放大 */
+}
+
+/* 鼠标点击效果 */
+.theme-btn:active {
+  transform: scale(0.95); /* 点击时略微缩小 */
+}
+
+/* ===== 主体区域 ===== */
+.card-body {
+  padding: 24px;
+}
+
+/* 简介区域 */
+.intro {
+  margin-bottom: 24px;
+}
+
+/* 标题样式 */
+.intro h2,
+.skills h2 {
+  font-size: 16px;
+  color: #667eea;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 简介文字 */
+.intro p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+/* 技能列表 */
+.skills ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 技能标签 */
+.skills li {
+  background: #f0f2f5;
+  color: #667eea;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  transition: background-color 0.3s ease;
+}
+
+/* ===== 底部区域 ===== */
+.card-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid #f0f2f5;
+  transition: border-top-color 0.3s ease;
+}
+
+/* 底部链接容器 */
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+/* 底部链接 */
+.card-footer a {
+  color: #667eea;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.card-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== 实时时钟 ===== */
+/*
+ * 时钟显示在底部，用等宽字体让数字不会跳动
+ * font-variant-numeric: tabular-nums 让数字等宽
+ */
+.clock {
+  font-size: 14px;
+  color: #999;
+  font-variant-numeric: tabular-nums; /* 数字等宽，防止跳动 */
+  letter-spacing: 2px;               /* 字间距，让时钟更清晰 */
+  transition: color 0.3s ease;
+}
+
+/* ===== 响应式：手机适配 ===== */
+@media (max-width: 480px) {
+  .card-header {
+    padding: 30px 16px;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+/* ===== 暗色模式（通过 JS 添加 .dark-theme 类） ===== */
+/*
+ * 与第01章的区别：
+ * 第01章用 @media (prefers-color-scheme: dark) 自动跟随系统
+ * 第02章用 .dark-theme 类，由 JS 控制切换
+ *
+ * 为什么改成类控制？
+ * 因为用户可能想手动切换主题，而不是跟随系统设置
+ * 同时可以用 localStorage 记住用户的选择
+ */
+body.dark-theme {
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+}
+
+body.dark-theme .card {
+  background: #16213e;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme .intro p {
+  color: #b0b0b0;
+}
+
+body.dark-theme .skills li {
+  background: #1a1a2e;
+  color: #8b9cf7;
+}
+
+body.dark-theme .card-footer {
+  border-top-color: #2a2a4a;
+}
+
+body.dark-theme .clock {
+  color: #666;
+}

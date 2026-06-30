@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人名片 - 张三</title>
+  <!-- 引入外部样式表 -->
+  <link rel="stylesheet" href="style.css" />
+  <!--
+    引入外部 JavaScript 文件
+    defer 属性的作用：
+    1. 浏览器会先下载 JS 文件，但不会立即执行
+    2. 等 HTML 全部解析完毕后，再执行 JS
+    3. 这样 JS 就能找到页面上的所有元素了
+
+    如果不用 defer，JS 可能在 HTML 还没解析完就执行，
+    那时候 getElementById 等方法会找不到元素，返回 null
+  -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!--
+    整个名片卡片
+    比第01章多了两个新元素：
+    1. 主题切换按钮（在 header 中）
+    2. 实时时钟（在 footer 中）
+  -->
+  <div class="card">
+    <!--
+      头部区域：头像 + 姓名 + 职业 + 主题切换按钮
+      比第01章多了一个按钮，用于切换暗色/亮色主题
+    -->
+    <header class="card-header">
+      <div class="avatar">Z</div>
+      <h1 class="name">张三</h1>
+      <p class="title">全栈开发工程师</p>
+      <!-- 主题切换按钮 -->
+      <button id="theme-toggle" class="theme-btn" aria-label="切换主题">
+        🌙
+      </button>
+    </header>
+
+    <!-- 主体区域：简介 + 技能 -->
+    <main class="card-body">
+      <section class="intro">
+        <h2>关于我</h2>
+        <p>
+          热爱编程的全栈开发者，专注于 TypeScript 和 React。
+          喜欢用简洁的代码解决复杂的问题，正在探索 AI 与 Web 开发的结合。
+        </p>
+      </section>
+
+      <section class="skills">
+        <h2>技能</h2>
+        <ul>
+          <li>TypeScript</li>
+          <li>React</li>
+          <li>Node.js</li>
+          <li>PostgreSQL</li>
+          <li>Docker</li>
+        </ul>
+      </section>
+    </main>
+
+    <!--
+      底部区域：联系方式 + 实时时钟
+      比第01章多了一个时钟显示
+    -->
+    <footer class="card-footer">
+      <div class="footer-links">
+        <a href="mailto:zhangsan@example.com">📧 zhangsan@example.com</a>
+        <a href="https://github.com/zhangsan" target="_blank" rel="noopener noreferrer">🐙 GitHub</a>
+      </div>
+      <!-- 实时时钟显示区域 -->
+      <div id="clock" class="clock">--:--:--</div>
+    </footer>
+  </div>
+</body>
+</html>

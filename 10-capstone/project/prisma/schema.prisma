@@ -1,0 +1,106 @@
+// =============================================================================
+// Prisma Schema — 全栈 Todo App 数据库设计
+// =============================================================================
+//
+// 这个文件定义了整个应用的数据结构。
+// 运行 npx prisma migrate dev 后，Prisma 会：
+//   1. 根据这个 schema 生成 SQL 迁移文件
+//   2. 在 SQLite 数据库中创建对应的表
+//   3. 自动生成 TypeScript 类型（在 node_modules/.prisma/client 中）
+//
+// 在全栈架构中的位置：
+//   前端 → Express 路由 → Prisma Client → 这个 schema → SQLite 数据库
+//
+// 学习要点（来自前 9 章）：
+//   - 第05章 TS 入门：schema 中的字段类型会映射为 TypeScript 类型
+//   - 第06章 TS 进阶：Prisma 自动生成的类型是泛型 + 映射类型的体现
+//   - 第08章 Express：后端通过 Prisma Client 操作数据库
+// =============================================================================
+
+// 代码生成器：告诉 Prisma 生成 JavaScript/TypeScript 客户端
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 数据源：指定数据库类型和连接地址
+// SQLite 是文件型数据库，零配置，适合开发和小型项目
+// 生产环境可切换为 PostgreSQL，只需改 provider 和 url
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// =============================================================================
+// 用户表
+// =============================================================================
+// 一个用户可以有多个 Todo（一对多关系）
+// 密码字段存储的是 bcrypt 加密后的哈希值，绝对不是明文！
+//
+// 关系图：
+//   User 1 ──── N Todo
+//   (一个用户有多个 Todo)
+//
+model User {
+  // 主键：自增整数 ID
+  // @id = 主键
+  // @default(autoincrement()) = 插入时不指定则自动递增
+  id        Int      @id @default(autoincrement())
+
+  // 用户名：唯一约束，不允许重复
+  // @unique = 数据库层面保证唯一性
+  // 注册时 Prisma 会自动检查，重复则抛出错误
+  username  String   @unique
+
+  // 密码：bcrypt 加密后的哈希值
+  // 长度约 60 字符，格式如 "$2b$10$X4kv7j5ZcG3rQ6V8..."
+  // 即使数据库泄露，攻击者也无法还原原始密码
+  password  String
+
+  // 关联：一个用户拥有多个 Todo
+  // 这是 Prisma 的关系语法，不会在数据库中创建额外字段
+  // 通过这个关系，可以用 prisma.user.findUnique({ include: { todos: true } })
+  // 一次性查出用户和他的所有 Todo
+  todos     Todo[]
+
+  // 创建时间：插入时自动设为当前时间
+  createdAt DateTime @default(now())
+}
+
+// =============================================================================
+// Todo 表
+// =============================================================================
+// 每条 Todo 属于一个用户（通过 userId 外键关联）
+// 这保证了数据隔离：用户 A 看不到用户 B 的 Todo
+//
+// 关键设计：
+//   - userId 是外键，指向 User 表的 id
+//   - @relation 定义了 Prisma 的关系映射
+//   - 删除用户时，Prisma 不会自动删除关联的 Todo（需要手动处理或配置级联）
+//
+model Todo {
+  // 主键：自增整数 ID
+  id        Int      @id @default(autoincrement())
+
+  // Todo 标题：必填，不能为空
+  title     String
+
+  // 是否完成：默认 false（新建的 Todo 未完成）
+  // @default(false) = 插入时不指定则默认为 false
+  completed Boolean  @default(false)
+
+  // 外键：所属用户的 ID
+  // 这个字段在数据库中实际存在，用于建立 User 和 Todo 的关联
+  userId    Int
+
+  // 关系映射：告诉 Prisma userId 字段关联到 User 表的 id 字段
+  // 有了这个，Prisma 才知道如何做 JOIN 查询
+  // 例如：prisma.todo.findUnique({ include: { user: true } })
+  user      User     @relation(fields: [userId], references: [id])
+
+  // 创建时间：自动生成
+  createdAt DateTime @default(now())
+
+  // 更新时间：Prisma 自动维护
+  // 每次调用 prisma.todo.update() 时，这个字段会自动更新为当前时间
+  updatedAt DateTime @updatedAt
+}

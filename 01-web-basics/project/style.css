@@ -1,0 +1,248 @@
+/*
+ * 个人名片样式表
+ *
+ * 学习要点：
+ * 1. * 选择器：重置所有元素的默认 margin/padding
+ * 2. box-sizing: border-box：让 width 包含 padding 和 border
+ * 3. Flexbox：实现居中布局
+ * 4. 响应式：用 @media 查询适配不同屏幕
+ * 5. 暗色模式：用 prefers-color-scheme 自动切换
+ */
+
+/* ===== 重置默认样式 ===== */
+/*
+ * 不同浏览器对 margin/padding 的默认值不同
+ * 用 * 选择器把所有元素的 margin/padding 归零
+ * 这样在不同浏览器上显示效果一致
+ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /*
+   * box-sizing: border-box 的作用：
+   * 让 width/height 包含 content + padding + border
+   * 这样设置 width: 300px 就是实际占用 300px，不会因为 padding 而变大
+   */
+}
+
+/* ===== 页面整体布局 ===== */
+body {
+  /*
+   * font-family：字体栈
+   * -apple-system：macOS/iOS 系统字体
+   * BlinkMacSystemFont：Chrome 系统字体
+   * "Segoe UI"：Windows 系统字体
+   * Roboto：Android 系统字体
+   * "Helvetica Neue", Arial：通用后备字体
+   * sans-serif：无衬线字体（最后的保底）
+   *
+   * 使用系统字体的好处：加载快、显示效果好
+   */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  background-color: #f0f2f5; /* 浅灰色背景 */
+
+  /* Flexbox 布局：让名片在页面中居中 */
+  display: flex;
+  justify-content: center; /* 水平居中 */
+  align-items: center;     /* 垂直居中 */
+  min-height: 100vh;       /* 撑满整个视口高度 */
+
+  padding: 20px; /* 手机端留边距，防止卡片贴边 */
+}
+
+/* ===== 名片卡片 ===== */
+.card {
+  background: white;
+  border-radius: 16px; /* 圆角：值越大越圆 */
+
+  /*
+   * box-shadow：阴影
+   * 格式：水平偏移 垂直偏移 模糊半径 颜色
+   * 这里用 rgba 控制透明度，让阴影更自然
+   */
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+
+  max-width: 400px; /* 最大宽度，防止大屏幕上卡片太宽 */
+  width: 100%;      /* 响应式：在小屏幕上撑满容器 */
+
+  overflow: hidden; /* 让子元素的圆角生效 */
+}
+
+/* ===== 头部区域 ===== */
+.card-header {
+  /*
+   * linear-gradient：线性渐变
+   * 135deg：渐变角度（从左上到右下）
+   * #667eea：起始颜色（蓝色）
+   * #764ba2：结束颜色（紫色）
+   */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* 头像 */
+.avatar {
+  width: 80px;
+  height: 80px;
+
+  /*
+   * rgba(255, 255, 255, 0.2)：半透明白色
+   * 最后的 0.2 是透明度（0 = 完全透明，1 = 完全不透明）
+   */
+  background: rgba(255, 255, 255, 0.2);
+  border: 3px solid white;
+  border-radius: 50%; /* 50% = 圆形 */
+
+  /* 让字母在圆形中居中 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 32px;
+  font-weight: bold;
+
+  /*
+   * margin: 0 auto 16px
+   * - 上：0
+   * - 左右：auto（居中）
+   * - 下：16px
+   */
+  margin: 0 auto 16px;
+}
+
+/* 姓名 */
+.name {
+  font-size: 24px;
+  margin-bottom: 4px; /* 与职业之间的间距 */
+}
+
+/* 职业 */
+.title {
+  font-size: 14px;
+  opacity: 0.9; /* 略微透明，增加层次感 */
+}
+
+/* ===== 主体区域 ===== */
+.card-body {
+  padding: 24px;
+}
+
+/* 简介区域 */
+.intro {
+  margin-bottom: 24px; /* 与技能区域之间的间距 */
+}
+
+/* 标题样式（简介和技能共用） */
+.intro h2,
+.skills h2 {
+  font-size: 16px;
+  color: #667eea; /* 与头部渐变色呼应 */
+  margin-bottom: 8px;
+  text-transform: uppercase; /* 字母大写 */
+  letter-spacing: 1px;       /* 字间距 */
+}
+
+/* 简介文字 */
+.intro p {
+  font-size: 14px;
+  line-height: 1.6; /* 行高：1.6 倍行距，让文字更易读 */
+  color: #555;
+}
+
+/* 技能列表 */
+.skills ul {
+  list-style: none; /* 去掉默认的圆点 */
+  display: flex;
+  flex-wrap: wrap;  /* 允许换行：一行放不下时自动换到下一行 */
+  gap: 8px;         /* 标签之间的间距 */
+}
+
+/* 技能标签 */
+.skills li {
+  background: #f0f2f5;      /* 浅灰色背景 */
+  color: #667eea;           /* 蓝紫色文字 */
+  padding: 6px 12px;
+  border-radius: 20px;      /* 药丸形状：值足够大就会变成胶囊形 */
+  font-size: 13px;
+}
+
+/* ===== 底部区域 ===== */
+.card-footer {
+  display: flex;
+  justify-content: center; /* 链接居中 */
+  gap: 24px;               /* 链接之间的间距 */
+  padding: 20px 24px;
+
+  /*
+   * border-top：顶部细线
+   * 1px solid #f0f2f5：1像素宽、实线、浅灰色
+   * 用来分隔主体和底部
+   */
+  border-top: 1px solid #f0f2f5;
+}
+
+/* 底部链接 */
+.card-footer a {
+  color: #667eea;
+  text-decoration: none; /* 去掉默认的下划线 */
+  font-size: 14px;
+}
+
+/* 鼠标悬停时显示下划线 */
+.card-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== 响应式：手机适配 ===== */
+/*
+ * @media 查询：当屏幕宽度 ≤ 480px 时，应用以下样式
+ * 480px 大约是手机竖屏的宽度
+ */
+@media (max-width: 480px) {
+  .card-header {
+    padding: 30px 16px;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .card-footer {
+    flex-direction: column; /* 手机上链接垂直排列 */
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+/* ===== 暗色模式 ===== */
+/*
+ * prefers-color-scheme: dark
+ * 检测用户系统是否开启了暗色模式
+ * 如果是，自动应用以下样式
+ */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1a1a2e; /* 深色背景 */
+  }
+
+  .card {
+    background: #16213e; /* 深色卡片背景 */
+  }
+
+  .intro p {
+    color: #b0b0b0; /* 浅灰色文字，更易读 */
+  }
+
+  .skills li {
+    background: #1a1a2e; /* 深色标签背景 */
+  }
+
+  .card-footer {
+    border-top-color: #2a2a4a; /* 深色分隔线 */
+  }
+}

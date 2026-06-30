@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天气查询</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 标题 -->
+    <h1>🌤 天气查询</h1>
+
+    <!-- 搜索区 -->
+    <div class="search-box">
+      <input
+        type="text"
+        id="cityInput"
+        placeholder="输入城市名（如：北京、Tokyo、London）"
+        autocomplete="off"
+      />
+      <button id="searchBtn">查询</button>
+    </div>
+
+    <!-- Loading 状态 -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>正在查询天气...</span>
+    </div>
+
+    <!-- 错误提示 -->
+    <div id="error" class="error hidden"></div>
+
+    <!-- 天气结果 -->
+    <div id="weatherResult" class="weather-card hidden">
+      <div class="weather-header">
+        <h2 id="cityName"></h2>
+        <span id="updateTime" class="update-time"></span>
+      </div>
+
+      <div class="weather-main">
+        <div class="temp-display">
+          <span id="temperature" class="temperature"></span>
+          <span class="temp-unit">°C</span>
+        </div>
+        <div id="weatherIcon" class="weather-icon"></div>
+      </div>
+
+      <p id="weatherDesc" class="weather-desc"></p>
+
+      <div class="weather-details">
+        <div class="detail-item">
+          <span class="detail-label">💧 湿度</span>
+          <span id="humidity" class="detail-value"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">💨 风速</span>
+          <span id="windSpeed" class="detail-value"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">🌡 体感温度</span>
+          <span id="feelsLike" class="detail-value"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">👁 能见度</span>
+          <span id="visibility" class="detail-value"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 搜索历史 -->
+    <div id="history" class="history hidden">
+      <h3>最近搜索</h3>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

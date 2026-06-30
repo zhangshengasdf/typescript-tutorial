@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    viewport meta 标签：
+    - width=device-width：页面宽度等于设备宽度
+    - initial-scale=1.0：初始缩放比例为 1（不缩放）
+    这样手机上打开页面就不会缩放得很小
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人名片 - 张三</title>
+  <!-- 引入外部样式表 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!--
+    整个名片卡片
+    用一个 div 包裹所有内容，方便用 CSS 控制整体样式
+  -->
+  <div class="card">
+    <!--
+      头部区域：头像 + 姓名 + 职业
+      使用 header 语义标签，表示"这是页面/区块的头部"
+    -->
+    <header class="card-header">
+      <!--
+        头像占位
+        这里用一个字母代替真实头像
+        实际项目中，可以用 <img src="avatar.jpg" alt="头像" /> 替换
+      -->
+      <div class="avatar">Z</div>
+      <h1 class="name">张三</h1>
+      <p class="title">全栈开发工程师</p>
+    </header>
+
+    <!--
+      主体区域：简介 + 技能
+      使用 main 语义标签，表示"这是主要内容"
+    -->
+    <main class="card-body">
+      <!-- 简介区域 -->
+      <section class="intro">
+        <h2>关于我</h2>
+        <p>
+          热爱编程的全栈开发者，专注于 TypeScript 和 React。
+          喜欢用简洁的代码解决复杂的问题，正在探索 AI 与 Web 开发的结合。
+        </p>
+      </section>
+
+      <!-- 技能列表 -->
+      <section class="skills">
+        <h2>技能</h2>
+        <ul>
+          <li>TypeScript</li>
+          <li>React</li>
+          <li>Node.js</li>
+          <li>PostgreSQL</li>
+          <li>Docker</li>
+        </ul>
+      </section>
+    </main>
+
+    <!--
+      底部区域：联系方式
+      使用 footer 语义标签，表示"这是页面/区块的底部"
+    -->
+    <footer class="card-footer">
+      <!--
+        链接说明：
+        - href="mailto:..."：点击后打开邮件客户端
+        - target="_blank"：在新标签页打开链接
+        - rel="noopener noreferrer"：安全措施，防止新页面访问原页面
+      -->
+      <a href="mailto:zhangsan@example.com">📧 zhangsan@example.com</a>
+      <a href="https://github.com/zhangsan" target="_blank" rel="noopener noreferrer">🐙 GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
