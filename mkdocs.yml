@@ -1,0 +1,64 @@
+site_name: TypeScript 全栈教程
+site_description: 从零到全栈（JS+TS 合并，实战项目驱动）
+site_url: https://zhangshengasdf.github.io/typescript-tutorial/
+repo_url: https://github.com/zhangshengasdf/typescript-tutorial
+repo_name: zhangshengasdf/typescript-tutorial
+edit_uri: edit/master/
+
+docs_dir: docs
+exclude_docs: |
+  .omo/
+  .ruff_cache/
+  site/
+  *.pyc
+  __pycache__/
+  shared/
+  node_modules/
+  dist/
+  project/
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.footer
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: blue
+      toggle:
+        icon: material/brightness-7
+        name: 切换暗色模式
+    - scheme: slate
+      primary: blue
+      toggle:
+        icon: material/brightness-4
+        name: 切换亮色模式
+
+plugins:
+  - search:
+      lang: [en, ja]
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - 首页: README.md
+  - 第01章 · HTML/CSS 基础: 01-web-basics/README.md
+  - 第02章 · JavaScript 入门: 02-javascript-intro/README.md
+  - 第03章 · JS 核心语法: 03-js-core/README.md
+  - 第04章 · 异步 JS: 04-async-js/README.md
+  - 第05章 · TypeScript 入门: 05-typescript-intro/README.md
+  - 第06章 · TS 类型进阶: 06-ts-advanced/README.md
+  - 第07章 · React + TS: 07-react-ts/README.md
+  - 第08章 · Node + Express: 08-node-express/README.md
+  - 第09章 · 前后端联调: 09-fullstack-integration/README.md
+  - 第10章 · 毕业项目: 10-capstone/README.md
